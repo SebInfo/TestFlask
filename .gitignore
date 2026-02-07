@@ -1,0 +1,36 @@
+# =====================
+# IDE JetBrains (PyCharm / IntelliJ)
+# =====================
+.idea/
+*.iml
+
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environnements virtuels
+venv/
+.env/
+.envrc
+
+# =====================
+# Flask
+# =====================
+instance/
+*.db
+*.sqlite3
+
+# =====================
+# Logs
+# =====================
+*.log
+
+# =====================
+# OS
+# =====================
+.DS_Store
+Thumbs.db
