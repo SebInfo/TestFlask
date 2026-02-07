@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard météo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Dashboard météo</h1>
+  <p><strong>CSV :</strong> {{ csv_path }}</p>
+  <p><a href="/">Retour</a> | <a href="/map?csv={{ csv_path }}">Carte</a></p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Indicateurs</h2>
+      <ul>
+        <li>T min : {{ kpi.t_min }}</li>
+        <li>T max : {{ kpi.t_max }}</li>
+        <li>T moyenne : {{ kpi.t_mean }}</li>
+        <li>Vent moyen : {{ kpi.ff_mean }}</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Graphiques</h2>
+
+      {% if charts.t_series %}
+        <h3>Température (série)</h3>
+        <img src="data:image/png;base64,{{ charts.t_series }}" class="chart">
+      {% endif %}
+
+      {% if charts.t_daily %}
+        <h3>Température (moyenne journalière)</h3>
+        <img src="data:image/png;base64,{{ charts.t_daily }}" class="chart">
+      {% endif %}
+
+      {% if charts.pmer_series %}
+        <h3>Pression (série)</h3>
+        <img src="data:image/png;base64,{{ charts.pmer_series }}" class="chart">
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Aperçu des 10 dernières lignes</h2>
+    <table>
+      <thead>
+        <tr>
+          {% for k in preview_rows[0].keys() %}
+            <th>{{ k }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in preview_rows %}
+          <tr>
+            {% for v in r.values() %}
+              <td>{{ v }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

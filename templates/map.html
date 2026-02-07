@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Carte météo (Folium)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Carte météo (Folium)</h1>
+  <p><strong>CSV :</strong> {{ csv_path }}</p>
+  <p><a href="/">Retour</a> | <a href="/dashboard?csv={{ csv_path }}">Dashboard</a></p>
+
+  <div class="card">
+    {{ map_html | safe }}
+  </div>
+</body>
+</html>

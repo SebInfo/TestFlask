@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Projet météo Flask</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Projet météo (Flask + Pandas + Matplotlib + Folium)</h1>
+
+  <form action="/dashboard" method="get" class="card">
+    <label>Chemin CSV :
+      <input type="text" name="csv" value="data/meteoMontpellier.csv">
+    </label>
+    <label>Début (YYYY-MM-DD) :
+      <input type="text" name="start" placeholder="1996-01-01">
+    </label>
+    <label>Fin (YYYY-MM-DD) :
+      <input type="text" name="end" placeholder="1996-12-31">
+    </label>
+    <button type="submit">Ouvrir le dashboard</button>
+  </form>
+
+  <form action="/map" method="get" class="card">
+    <label>Chemin CSV :
+      <input type="text" name="csv" value="data/meteoMontpellier.csv">
+    </label>
+    <label>Lat (si absente du CSV) :
+      <input type="text" name="lat" value="43.6108">
+    </label>
+    <label>Lon (si absente du CSV) :
+      <input type="text" name="lon" value="3.8767">
+    </label>
+    <button type="submit">Afficher la carte Folium</button>
+  </form>
+
+  <p class="hint">API : <code>/api/stats?csv=data/meteoMontpellier.csv</code></p>
+</body>
+</html>
