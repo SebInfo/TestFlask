@@ -1,5 +1,7 @@
 from flask import Flask, render_template, request, jsonify
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import io
 import base64
